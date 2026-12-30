@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S#!ttie Holders and HOSKY Rewards</title>
+  <meta name="description" content="Every live S#!ttie NFT, the Cardano wallet that holds it, and that wallet's HOSKY staking rewards for epoch 676. Search by S#!ttie, color, hex, address, ADA Handle or pool. Unofficial community page.">
+  <meta name="theme-color" content="#3b2416">
+  <meta property="og:url" content="https://shittiecabal.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="S#!ttie Holders and HOSKY Rewards">
+  <meta property="og:title" content="S#!ttie Holders and HOSKY Rewards">
+  <meta property="og:description" content="102 S#!ttie assets, 99 holder wallets, and their epoch 676 HOSKY staking rewards. Search by S#!ttie, color, address, ADA Handle or pool. Unofficial community page.">
+  <meta property="og:image" content="https://shittiecabal.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="S#!ttie Holders and HOSKY Rewards, unofficial community page">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="S#!ttie Holders and HOSKY Rewards">
+  <meta name="twitter:description" content="102 S#!ttie assets, 99 holder wallets, and their epoch 676 HOSKY staking rewards. Unofficial community page.">
+  <meta name="twitter:image" content="https://shittiecabal.github.io/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#find">Skip to search</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="badge">Unofficial community page · not made or endorsed by HOSKY</p>
+      <h1><span class="paw" aria-hidden="true">🐾</span> S#!ttie Holders <span class="amp">&amp;</span> HOSKY Rewards</h1>
+      <p class="lede">Every live S#!ttie NFT, the wallet that holds it, and that wallet's HOSKY staking rewards for epochs <span data-epoch>676</span> and <span data-prev>675</span>. Search by S#!ttie, color, hex, address, ADA Handle or pool.</p>
+      <p class="asof">Holders as of <span id="asof">Dec 30, 2026, 4:59 PM MT</span> · Rewards from the published HOSKY staking rewards sheets</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="callout">This page needs JavaScript to search and filter. The full data is also available as <a href="shittie_holders.csv" download>shittie_holders.csv</a>.</p></noscript>
+
+    <section aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <p id="overview-text" class="overview"></p>
+      <ul class="stats" id="stats"></ul>
+    </section>
+
+    <section id="find" aria-labelledby="find-h">
+      <h2 id="find-h">Find a S#!ttie or wallet</h2>
+
+      <form id="filters" class="filters" role="search" autocomplete="off">
+        <div class="field field-search">
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Name, address, handle, pool…" enterkeyhint="search">
+        </div>
+
+        <fieldset class="field field-view">
+          <legend>View</legend>
+          <div class="segmented">
+            <label><input type="radio" name="view" value="shittie" checked><span>By S#!ttie</span></label>
+            <label><input type="radio" name="view" value="wallet"><span>By wallet</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="sheet">Epoch <span data-epoch>676</span> sheet</label>
+          <select id="sheet" name="sheet">
+            <option value="all">All wallets</option>
+            <option value="in">In the sheet</option>
+            <option value="out">Not in the sheet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pool">Pool</label>
+          <select id="pool" name="pool"><option value="all">All pools</option></select>
+        </div>
+
+        <div class="field field-num">
+          <label for="min">Min epoch <span data-epoch>676</span> reward</label>
+          <input id="min" name="min" type="text" inputmode="decimal" placeholder="e.g. 1m" aria-describedby="numhint">
+        </div>
+
+        <div class="field field-num">
+          <label for="max">Max epoch <span data-epoch>676</span> reward</label>
+          <input id="max" name="max" type="text" inputmode="decimal" placeholder="e.g. 500m" aria-describedby="numhint">
+        </div>
+
+        <div class="field field-check">
+          <label class="check"><input id="multi" name="multi" type="checkbox"><span>Only wallets with 2 S#!tties</span></label>
+        </div>
+
+        <p id="numhint" class="hint">Reward limits accept plain numbers or k, m, b (for example 250k, 1.5m).</p>
+
+        <div class="actions">
+          <button type="button" id="reset" class="btn">Reset filters</button>
+          <button type="button" id="csv" class="btn btn-primary">Download CSV of shown rows</button>
+          <a class="btn" href="shittie_holders.csv" download>Full CSV (all rows)</a>
+          <button type="button" id="share" class="btn">Copy link to this view</button>
+          <span id="actionmsg" class="hint" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="mobile-sort" id="mobile-sort">
+        <label for="msort">Sort by</label>
+        <select id="msort"></select>
+        <button type="button" id="mdir" class="btn" aria-label="Reverse sort order">↓ High to low</button>
+      </div>
+
+      <p id="summary" class="summary" role="status" aria-live="polite"></p>
+
+      <div class="table-wrap" id="table-wrap">
+        <table id="results">
+          <caption class="sr-only">S#!ttie holders and rewards. Select a column heading to sort.</caption>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <ul class="cards" id="cards" aria-label="Results"></ul>
+      <p id="empty" class="hint" hidden>Nothing matches this search and these filters.</p>
+    </section>
+
+    <section aria-labelledby="notes-h" class="notes">
+      <h2 id="notes-h">How to read the numbers</h2>
+      <div class="callout">
+        <strong>A reward belongs to the whole stake address.</strong>
+        The epoch reward is what the stake address earned for everything it holds and stakes, not something the S#!ttie earned by itself. Three wallets hold two S#!tties each (Basho + HERO, LIDO + Logan, Blue + Cardano), so in the By S#!ttie view their reward shows on two rows. The totals on this page count each wallet once.
+      </div>
+      <p>Rank is the wallet's place by epoch <span data-epoch>676</span> reward among the <span id="rankof">7,038</span> addresses that have an epoch <span data-epoch>676</span> row on the sheet. The sheet lists <span id="sheetn">7,067</span> addresses in all.</p>
+      <p>The sheet's "total" column looks like rewards not yet claimed, rather than all-time earnings: it went down for 1,189 addresses between epochs 675 and 676. That reading is an inference from the two sheets.</p>
+      <p>ADA Handles are names held on chain by the same stake address. They are shown as labels only and are not matched to any person. A dash means the data is missing: the wallet is not on that sheet, has no epoch <span data-prev>675</span> row, or has no handle. The unnamed asset sits at an old Byron-era address that has no stake key, so it cannot appear on a rewards sheet.</p>
+      <p>Holders are as of <span class="asof-inline">Dec 30, 2026, 4:59 PM MT</span>. No S#!ttie changed wallets since the Dec 27 index. Wallets are grouped by stake address, and one owner can control several stake addresses.</p>
+      <p class="sources">Sources: Cardano chain (holders pulled <span class="asof-inline">Dec 30, 2026, 4:59 PM MT</span>), the published HOSKY staking rewards sheets for epochs <span data-epoch>676</span> and <span data-prev>675</span>, and the S#!tties policy index (color, hex, mint date). S#!tties policy ID: <code id="policy"></code>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p><strong>Unofficial community page.</strong> Not made, hosted or endorsed by HOSKY. Built from public on-chain data and the published rewards sheets.</p>
+  </footer>
+</body>
+</html>
